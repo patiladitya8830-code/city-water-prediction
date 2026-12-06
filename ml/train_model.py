@@ -5,6 +5,7 @@ import joblib
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
+import sklearn
 from sklearn.pipeline import Pipeline
 from sklearn.linear_model import LinearRegression
 from sklearn.tree import DecisionTreeRegressor
@@ -78,6 +79,7 @@ def train_and_evaluate(data_path="dataset/water_consumption.csv",
     metadata = {
         "best_model": best_name,
         "target": TARGET,
+        "scikit_learn_version": sklearn.__version__,
         "unit": "MLD (million litres per day)",
         "train_start": str(train_df["Date"].min().date()),
         "train_end": str(train_df["Date"].max().date()),

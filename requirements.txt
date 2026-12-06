@@ -1,5 +1,6 @@
 pandas==2.2.3
 numpy==2.2.1
+# Keep aligned with scikit_learn_version in the saved model metadata.
 scikit-learn==1.6.1
 plotly==6.7.0
 streamlit==1.56.0

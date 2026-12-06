@@ -4,6 +4,7 @@ import json
 import joblib
 import pandas as pd
 import plotly.express as px
+import sklearn
 import streamlit as st
 from data_preprocessing import TARGET, prepare_features, validate_prediction_input
 
@@ -37,7 +38,15 @@ def load_data():
 def load_model():
     if not MODEL_PATH.exists() or not META_PATH.exists():
         raise FileNotFoundError("Model artifacts not found. Run: python train_model.py")
-    return joblib.load(MODEL_PATH), json.loads(META_PATH.read_text(encoding="utf-8"))
+    metadata = json.loads(META_PATH.read_text(encoding="utf-8"))
+    trained_with = metadata.get("scikit_learn_version", "unknown")
+    if trained_with != sklearn.__version__:
+        raise RuntimeError(
+            f"Model was trained with scikit-learn {trained_with}, "
+            f"but the app is running {sklearn.__version__}. "
+            "Rebuild the deployment using the pinned requirements.txt."
+        )
+    return joblib.load(MODEL_PATH), metadata
 
 try:
     df = load_data()
