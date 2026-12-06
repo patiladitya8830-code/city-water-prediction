@@ -1,11 +1,6 @@
-pandas>=2.0
-numpy>=1.24
+pandas==2.2.3
+numpy==2.2.1
 scikit-learn==1.6.1
-matplotlib>=3.7
-seaborn>=0.12
-plotly>=5.18
-streamlit>=1.30
-joblib>=1.3
-jupyter>=1.0
-fastapi>=0.110
-uvicorn>=0.27
+plotly==6.7.0
+streamlit==1.56.0
+joblib==1.4.2
