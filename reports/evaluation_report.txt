@@ -1,0 +1,13 @@
+CITY WATER USAGE PREDICTION — MODEL EVALUATION
+Dataset: synthetic demonstration data; not official municipal records.
+Chronological cutoff: 2024-12-31
+Training rows: 7,300; testing rows: 1,830
+
+            Model    MAE    MSE   RMSE     R2
+Linear Regression 1.4618 3.3103 1.8194 0.8949
+Gradient Boosting 1.4679 3.3605 1.8332 0.8933
+    Random Forest 1.5080 3.5684 1.8890 0.8867
+    Decision Tree 1.6438 4.1952 2.0482 0.8668
+
+Selected model: Linear Regression
+Selection rule: lowest chronological test RMSE; MAE is used as a secondary sort key.

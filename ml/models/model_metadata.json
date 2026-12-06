@@ -1,0 +1,26 @@
+{
+  "best_model": "Linear Regression",
+  "target": "Water_Consumption_MLD",
+  "unit": "MLD (million litres per day)",
+  "train_start": "2021-01-01",
+  "train_end": "2024-12-30",
+  "test_start": "2024-12-31",
+  "test_end": "2025-12-31",
+  "train_rows": 7300,
+  "test_rows": 1830,
+  "feature_columns": [
+    "Population",
+    "Temperature_C",
+    "Rainfall_mm",
+    "Humidity_pct",
+    "Year",
+    "Month",
+    "Day",
+    "DayOfWeek",
+    "DayOfYear",
+    "IsWeekend",
+    "City_Area",
+    "Season"
+  ],
+  "synthetic_data": true
+}
